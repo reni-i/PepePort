@@ -3,6 +3,7 @@ load("//anybuild/tools:laravel.bzl", "laravel_build", "laravel_config", "laravel
 config = laravel_config(
     schema = 1,
     node_package_manager = "pnpm",
+    node_build_command = "pnpm build",
     node_version = "24",
     php_framework = "laravel",
     phpix = True,
