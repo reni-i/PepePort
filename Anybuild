@@ -12,7 +12,7 @@ config = laravel_config(
     php_public_dir = "public",
     commands = {
         "start": "php -S 0.0.0.0:8080 -t public",
-        "after_deploy": "php artisan migrate --force",
+        "after_deploy": "php artisan migrate --force && php artisan db:seed --class='Database\\Seeders\\VillageProfileSeeder' --force && php artisan db:seed --class='Database\\Seeders\\NewsSeeder' --force && php artisan db:seed --class='Database\\Seeders\\VillageActivitySeeder' --force && php artisan db:seed --class='Database\\Seeders\\VillageServiceSeeder' --force && php artisan db:seed --class='Database\\Seeders\\VillageKnowledgeSeeder' --force",
     },
 )
 
