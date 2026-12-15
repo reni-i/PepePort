@@ -1,5 +1,12 @@
 import { Link } from '@inertiajs/react';
-import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
+import {
+    ArrowRight,
+    CheckCircle2,
+    ChevronDown,
+    ChevronUp,
+    Info,
+} from 'lucide-react';
+import { useState } from 'react';
 import { profilDesa } from '@/routes';
 import type { HomeProfileProps } from '@/types';
 
@@ -33,6 +40,8 @@ interface VillageInformationProps {
 export default function VillageInformation({
     profile,
 }: VillageInformationProps) {
+    const [showDetailsMobile, setShowDetailsMobile] = useState(false);
+
     const adminRegion = [
         profile.district_name ? `Kec. ${profile.district_name}` : null,
         profile.regency_name,
@@ -72,27 +81,27 @@ export default function VillageInformation({
     return (
         <section
             id="profil-desa"
-            className="border-b border-slate-200 bg-white py-18 sm:py-24"
+            className="border-b border-slate-200 bg-white py-12 sm:py-24"
         >
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12">
                     {/* Left Column: Editorial Statement + Verified Summary / Honest Notice */}
                     <div className="lg:col-span-5">
                         <p className="text-xs font-semibold tracking-[0.16em] text-[#2750B4] uppercase">
                             Tentang Portal Desa
                         </p>
-                        <h2 className="mt-3 text-2xl leading-tight font-bold tracking-tight text-[#0F1D3D] sm:text-4xl">
+                        <h2 className="mt-2.5 text-2xl leading-tight font-bold tracking-tight text-[#0F1D3D] sm:mt-3 sm:text-4xl">
                             Menghubungkan Layanan {profile.village_name} dalam
                             Satu Pintu
                         </h2>
-                        <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:mt-4 sm:text-base">
                             {profile.portal_name} dikembangkan sebagai wajah
                             digital {profile.village_name} yang mengutamakan
                             kejelasan informasi, kemudahan akses warga, dan
                             dukungan nyata bagi ekonomi lokal.
                         </p>
 
-                        <div className="mt-5">
+                        <div className="mt-4 sm:mt-5">
                             <Link
                                 href={profilDesa()}
                                 className="inline-flex items-center gap-1.5 border-b border-[#2750B4] pb-0.5 text-sm font-semibold text-[#2750B4] transition-colors hover:border-[#0F1D3D] hover:text-[#0F1D3D]"
@@ -103,7 +112,7 @@ export default function VillageInformation({
                         </div>
 
                         {profile.is_verified ? (
-                            <div className="mt-8 border border-[#2750B4]/20 bg-[#F7F8FA] p-5">
+                            <div className="mt-6 border border-[#2750B4]/20 bg-[#F7F8FA] p-4 sm:mt-8 sm:p-5">
                                 <div className="flex items-start gap-3">
                                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2750B4]" />
                                     <div className="w-full">
@@ -113,17 +122,27 @@ export default function VillageInformation({
                                         </p>
 
                                         {verifiedFacts.length > 0 ? (
-                                            <dl className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                                                {verifiedFacts.map((fact) => (
-                                                    <div key={fact.label}>
-                                                        <dt className="text-[11px] font-medium text-slate-500">
-                                                            {fact.label}
-                                                        </dt>
-                                                        <dd className="text-xs font-semibold text-[#0F1D3D]">
-                                                            {fact.value}
-                                                        </dd>
-                                                    </div>
-                                                ))}
+                                            <dl className="mt-2.5 grid grid-cols-1 gap-2.5 sm:mt-3 sm:grid-cols-2">
+                                                {verifiedFacts.map(
+                                                    (fact, index) => (
+                                                        <div
+                                                            key={fact.label}
+                                                            className={
+                                                                index >= 2 &&
+                                                                !showDetailsMobile
+                                                                    ? 'hidden sm:block'
+                                                                    : 'block'
+                                                            }
+                                                        >
+                                                            <dt className="text-[11px] font-medium text-slate-500">
+                                                                {fact.label}
+                                                            </dt>
+                                                            <dd className="text-xs font-semibold text-[#0F1D3D]">
+                                                                {fact.value}
+                                                            </dd>
+                                                        </div>
+                                                    ),
+                                                )}
                                             </dl>
                                         ) : (
                                             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
@@ -138,7 +157,7 @@ export default function VillageInformation({
                                 </div>
                             </div>
                         ) : (
-                            <div className="mt-8 border border-slate-200 bg-[#F7F8FA] p-5">
+                            <div className="mt-6 border border-slate-200 bg-[#F7F8FA] p-4 sm:mt-8 sm:p-5">
                                 <div className="flex items-start gap-3">
                                     <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2750B4]" />
                                     <div>
@@ -156,22 +175,48 @@ export default function VillageInformation({
                                 </div>
                             </div>
                         )}
+
+                        <div className="mt-4 sm:hidden">
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setShowDetailsMobile((prev) => !prev)
+                                }
+                                aria-expanded={showDetailsMobile}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#F7F8FA] px-4 py-2 text-xs font-semibold text-[#2750B4] transition-colors hover:bg-[#EAF0FF]"
+                            >
+                                <span>
+                                    {showDetailsMobile
+                                        ? 'Ringkas Informasi'
+                                        : 'Selengkapnya'}
+                                </span>
+                                {showDetailsMobile ? (
+                                    <ChevronUp className="h-3.5 w-3.5" />
+                                ) : (
+                                    <ChevronDown className="h-3.5 w-3.5" />
+                                )}
+                            </button>
+                        </div>
                     </div>
 
                     {/* Right Column: Clean Typographic 2x2 Grid with Hairlines */}
-                    <div className="grid grid-cols-1 gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-7 lg:pl-8">
+                    <div
+                        className={`grid-cols-1 gap-x-10 gap-y-6 sm:grid sm:grid-cols-2 sm:gap-y-8 lg:col-span-7 lg:pl-8 ${
+                            showDetailsMobile ? 'grid' : 'hidden'
+                        }`}
+                    >
                         {portalPrinciples.map((item, index) => (
                             <div
                                 key={item.title}
-                                className="border-t border-slate-200 pt-5"
+                                className="border-t border-slate-200 pt-4 sm:pt-5"
                             >
                                 <span className="text-xs font-semibold text-[#2750B4]">
                                     0{index + 1}
                                 </span>
-                                <h3 className="mt-2 text-base font-bold text-[#0F1D3D]">
+                                <h3 className="mt-1.5 text-base font-bold text-[#0F1D3D] sm:mt-2">
                                     {item.title}
                                 </h3>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:mt-2">
                                     {item.description}
                                 </p>
                             </div>
