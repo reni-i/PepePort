@@ -9,7 +9,7 @@ import {
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-export const PEPEBOT_LEGACY_URL = 'https://pepebot.my.id/chat';
+export const PEPEBOT_LEGACY_URL = 'https://pepebot-core.vercel.app/chat';
 export const PEPEBOT_WHATSAPP_URL = 'https://wa.me/6285728054678';
 const IFRAME_LOAD_TIMEOUT_MS = 25000;
 
@@ -114,11 +114,10 @@ export default function PepeBotModal({ isOpen, onClose }: PepeBotModalProps) {
             aria-describedby={subtitleId}
             aria-hidden={!isOpen}
             inert={!isOpen ? true : undefined}
-            className={`fixed inset-0 flex items-center justify-center p-0 transition-opacity duration-200 sm:p-4 lg:p-6 ${
-                isOpen
+            className={`fixed inset-0 flex items-center justify-center p-0 transition-opacity duration-200 sm:p-4 lg:p-6 ${isOpen
                     ? 'pointer-events-auto visible z-[100] opacity-100'
                     : 'pointer-events-none invisible z-[-1] opacity-0'
-            }`}
+                }`}
         >
             {/* Backdrop */}
             <div
